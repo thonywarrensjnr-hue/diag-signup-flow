@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIAG - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0b0e;
+            color: #fff;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Techy Sidebar */
+        .sidebar {
+            background: linear-gradient(180deg, #0f1117 0%, #1a1d27 100%);
+            border-right: 1px solid rgba(102, 126, 234, 0.2);
+            padding: 32px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+
+        .user-welcome {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+
+        .user-role {
+            color: #8f9bb3;
+            font-size: 13px;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #8f9bb3;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            transform: translateX(4px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-link i {
+            font-size: 20px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 32px;
+            background: #0f1117;
+            overflow-y: auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .page-title h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #8f9bb3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-title p {
+            color: #8f9bb3;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #1a1d27;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 30px;
+            padding: 8px 16px;
+            width: 300px;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: white;
+            width: 100%;
+            padding: 4px 8px;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: #4a5568;
+        }
+
+        .notification-badge {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-badge::after {
+            content: '3';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            padding: 2px 5px;
+            border-radius: 10px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: #1a1d27;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 24px;
+            padding: 24px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: #667eea;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .stat-title {
+            color: #8f9bb3;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .stat-change {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .stat-change.positive {
+            color: #10b981;
+        }
+
+        .stat-change.negative {
+            color: #ef4444;
+        }
+
+        .trend-up::before {
+            content: '↑';
+            margin-right: 4px;
+        }
+
+        .trend-down::before {
+            content: '↓';
+            margin-right: 4px;
+        }
+
+        /* Charts Row */
+        .charts-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .chart-card {
+            background: #1a1d27;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 24px;
+            padding: 24px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 16px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #8f9bb3;
+        }
+
+        .legend-color {
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
+        }
+
+        .chart-container {
+            height: 250px;
+            position: relative;
+        }
+
+        /* User Distribution by Country */
+        .distribution-card {
+            background: #1a1d27;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .distribution-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .distribution-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .world-map {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(180deg, #0f1117 0%, #1a1d27 100%);
+            border-radius: 16px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .map-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(102, 126, 234, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(102, 126, 234, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .map-dots {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .map-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px #667eea;
+            animation: pulse 2s infinite;
+        }
+
+        .map-dot.large {
+            width: 12px;
+            height: 12px;
+            background: #ef4444;
+            box-shadow: 0 0 30px #ef4444;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(3);
+            }
+        }
+
+        .country-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .country-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .country-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateX(4px);
+        }
+
+        .country-flag {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .country-info {
+            flex: 1;
+        }
+
+        .country-name {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .country-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #8f9bb3;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+
+        /* Latest Signups Table */
+        .table-card {
+            background: #1a1d27;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 24px;
+            padding: 24px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .view-all {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .signups-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .signups-table th {
+            text-align: left;
+            padding: 12px;
+            color: #8f9bb3;
+            font-weight: 500;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .signups-table td {
+            padding: 16px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-info h4 {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .user-info span {
+            font-size: 12px;
+            color: #8f9bb3;
+        }
+
+        .status {
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .status.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+
+        .status.trial {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+
+        .status.inactive {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .plan-badge {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: #667eea;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+
+            .country-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+        }
+
+        /* Techy Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .glow {
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Data Bars */
+        .data-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bar-label {
+            width: 80px;
+            font-size: 12px;
+            color: #8f9bb3;
+        }
+
+        .bar-value {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">DIAG</div>
+
+            <div class="user-welcome">
+                <div class="user-name" id="displayName">Adebanjo Promise</div>
+                <div class="user-role" id="displayRole">Product Designer</div>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <span>📊</span>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span>📈</span>
+                        Report
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span>📊</span>
+                        Analytics
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span>👥</span>
+                        Users
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span>🔌</span>
+                        Integrations
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span>⚙️</span>
+                        Settings
+                    </a>
+                </li>
+            </ul>
+
+            <div style="margin-top: auto; padding-top: 32px;">
+                <div class="nav-link">
+                    <span>🚪</span>
+                    Logout
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="page-title">
+                    <h1>Welcome back, <span id="welcomeName">Adebanjo</span></h1>
+                    <p>Here's what's happening with your workspace today</p>
+                </div>
+
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <span style="color: #4a5568; margin-right: 8px;">🔍</span>
+                        <input type="text" placeholder="Search anything...">
+                    </div>
+                    <div class="notification-badge">
+                        <span style="font-size: 24px;">🔔</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Revenue</span>
+                        <span class="stat-icon">💰</span>
+                    </div>
+                    <div class="stat-value">₦24,000.00</div>
+                    <div class="stat-change positive">
+                        <span class="trend-up"></span>+20% from last month
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Churned Revenue</span>
+                        <span class="stat-icon">📉</span>
+                    </div>
+                    <div class="stat-value">₦2,000.00</div>
+                    <div class="stat-change negative">
+                        <span class="trend-down"></span>-5% from last month
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Active Users</span>
+                        <span class="stat-icon">👤</span>
+                    </div>
+                    <div class="stat-value">400</div>
+                    <div class="stat-change positive">
+                        <span class="trend-up"></span>+20% from last month
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <!-- Revenue Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Revenue Over Time</h3>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #667eea;"></span>
+                                <span>Revenue</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Quick Stats</h3>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <div class="data-bar" style="margin-bottom: 16px;">
+                            <span class="bar-label">Conversion</span>
+                            <div class="bar-value">
+                                <div class="bar-fill" style="width: 68%;"></div>
+                            </div>
+                            <span style="font-size: 12px; color: #667eea;">68%</span>
+                        </div>
+                        <div class="data-bar" style="margin-bottom: 16px;">
+                            <span class="bar-label">Retention</span>
+                            <div class="bar-value">
+                                <div class="bar-fill" style="width: 82%;"></div>
+                            </div>
+                            <span style="font-size: 12px; color: #667eea;">82%</span>
+                        </div>
+                        <div class="data-bar" style="margin-bottom: 16px;">
+                            <span class="bar-label">Engagement</span>
+                            <div class="bar-value">
+                                <div class="bar-fill" style="width: 74%;"></div>
+                            </div>
+                            <span style="font-size: 12px; color: #667eea;">74%</span>
+                        </div>
+                        <div class="data-bar">
+                            <span class="bar-label">Satisfaction</span>
+                            <div class="bar-value">
+                                <div class="bar-fill" style="width: 94%;"></div>
+                            </div>
+                            <span style="font-size: 12px; color: #667eea;">94%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Distribution by Country -->
+            <div class="distribution-card">
+                <div class="distribution-header">
+                    <h3 class="distribution-title">🌍 User Distribution by Country</h3>
+                    <select style="background: #0f1117; color: white; border: 1px solid rgba(102,126,234,0.2); border-radius: 8px; padding: 8px;">
+                        <option>Last 30 days</option>
+                        <option>Last 90 days</option>
+                        <option>Last year</option>
+                    </select>
+                </div>
+
+                <!-- Techy World Map Visualization -->
+                <div class="world-map">
+                    <div class="map-grid"></div>
+                    <div class="map-dots">
+                        <div class="map-dot large" style="top: 30%; left: 25%;"></div>
+                        <div class="map-dot" style="top: 45%; left: 45%;"></div>
+                        <div class="map-dot" style="top: 20%; left: 70%;"></div>
+                        <div class="map-dot" style="top: 60%; left: 15%;"></div>
+                        <div class="map-dot" style="top: 55%; left: 85%;"></div>
+                        <div class="map-dot" style="top: 35%; left: 55%;"></div>
+                        <div class="map-dot" style="top: 70%; left: 35%;"></div>
+                        <div class="map-dot" style="top: 25%; left: 40%;"></div>
+                    </div>
+                </div>
+
+                <!-- Country List with Progress Bars -->
+                <div class="country-list">
+                    <div class="country-item">
+                        <div class="country-flag">🇺🇸</div>
+                        <div class="country-info">
+                            <div class="country-name">United States</div>
+                            <div class="country-stats">
+                                <span>24,500 users</span>
+                                <span>32%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 32%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="country-item">
+                        <div class="country-flag">🇬🇧</div>
+                        <div class="country-info">
+                            <div class="country-name">United Kingdom</div>
+                            <div class="country-stats">
+                                <span>18,200 users</span>
+                                <span>24%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 24%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="country-item">
+                        <div class="country-flag">🇨🇦</div>
+                        <div class="country-info">
+                            <div class="country-name">Canada</div>
+                            <div class="country-stats">
+                                <span>12,800 users</span>
+                                <span>17%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 17%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="country-item">
+                        <div class="country-flag">🇦🇺</div>
+                        <div class="country-info">
+                            <div class="country-name">Australia</div>
+                            <div class="country-stats">
+                                <span>9,600 users</span>
+                                <span>13%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 13%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="country-item">
+                        <div class="country-flag">🇩🇪</div>
+                        <div class="country-info">
+                            <div class="country-name">Germany</div>
+                            <div class="country-stats">
+                                <span>6,400 users</span>
+                                <span>8%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 8%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="country-item">
+                        <div class="country-flag">🇫🇷</div>
+                        <div class="country-info">
+                            <div class="country-name">France</div>
+                            <div class="country-stats">
+                                <span>4,500 users</span>
+                                <span>6%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 6%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Latest Signups Table -->
+            <div class="table-card">
+                <div class="table-header">
+                    <h3 class="table-title">Latest Signups</h3>
+                    <a href="#" class="view-all">View all →</a>
+                </div>
+
+                <table class="signups-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Plan</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-avatar">AP</div>
+                                    <div class="user-info">
+                                        <h4>Adebanjo Promise</h4>
+                                        <span>adebanjo@gmail.com</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="plan-badge">Free</span></td>
+                            <td>3 days ago</td>
+                            <td><span class="status active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-avatar">DO</div>
+                                    <div class="user-info">
+                                        <h4>Daniel Ololade</h4>
+                                        <span>daniel@gmail.com</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="plan-badge">Premium</span></td>
+                            <td>6 days ago</td>
+                            <td><span class="status trial">Trial expire</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-avatar">DO</div>
+                                    <div class="user-info">
+                                        <h4>Daniel Ololade</h4>
+                                        <span>daniel2@gmail.com</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="plan-badge">Premium</span></td>
+                            <td>6 months ago</td>
+                            <td><span class="status inactive">In-active</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-avatar">AP</div>
+                                    <div class="user-info">
+                                        <h4>Adebanjo Promise</h4>
+                                        <span>adebanjo2@gmail.com</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="plan-badge">Free</span></td>
+                            <td>3 days ago</td>
+                            <td><span class="status active">Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Update the script section at the bottom -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load user data from localStorage
+        const userName = localStorage.getItem('userName') || 'Adebanjo Promise';
+        const userRole = localStorage.getItem('userRole') || 'Product Designer';
+        const userEmail = localStorage.getItem('userEmail') || 'adebanjo@gmail.com';
+
+        document.getElementById('displayName').textContent = userName;
+        document.getElementById('displayRole').textContent = userRole;
+        document.getElementById('welcomeName').textContent = userName.split(' ')[0];
+
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['01 Jan', '04 Jan', '07 Jan', '10 Jan', '13 Jan', '16 Jan', '19 Jan'],
+                datasets: [{
+                    label: 'Revenue (₦)',
+                    data: [12000, 15000, 18000, 22000, 25000, 28000, 30000],
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#667eea',
+                    pointBorderColor: '#0f1117',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#1a1d27',
+                        titleColor: '#fff',
+                        bodyColor: '#8f9bb3',
+                        borderColor: '#667eea',
+                        borderWidth: 1
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: {
+                            color: '#8f9bb3',
+                            callback: function(value) {
+                                return '₦' + value.toLocaleString();
+                            }
+                        }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#8f9bb3' }
+                    }
+                }
+            }
+        });
+
+        // Navigation clicks
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                // Simulate page navigation
+                const page = this.textContent.trim();
+                alert(`Navigating to ${page} page (demo only)`);
+            });
+        });
+
+        // Logout
+        const logoutLink = document.querySelector('.nav-link:last-child');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Clear localStorage and go back to start
+                localStorage.clear();
+                window.location.href = 'index.html';
+            });
+        }
+
+        // View all link
+        const viewAllLink = document.querySelector('.view-all');
+        if (viewAllLink) {
+            viewAllLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Showing all signups (demo only)');
+            });
+        }
+    });
+</script>
+</body>
+</html>

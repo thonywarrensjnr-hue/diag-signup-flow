@@ -1,0 +1,228 @@
+/* Dashboard Specific Styles */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+    background: #f8fafc;
+}
+
+.sidebar {
+    background: white;
+    border-right: 1px solid #e0e0e0;
+    padding: 24px;
+}
+
+.sidebar-header h2 {
+    color: #667eea;
+    font-size: 24px;
+    margin-bottom: 32px;
+}
+
+.user-welcome {
+    margin-bottom: 32px;
+}
+
+.user-welcome h3 {
+    font-size: 18px;
+    color: #333;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.sidebar-nav li {
+    margin-bottom: 8px;
+}
+
+.sidebar-nav a {
+    display: block;
+    padding: 12px 16px;
+    color: #666;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.sidebar-nav li.active a,
+.sidebar-nav a:hover {
+    background: #667eea;
+    color: white;
+}
+
+.main-content {
+    padding: 32px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.stat-card h3 {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.stat-change {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stat-change.positive {
+    color: #10b981;
+}
+
+.stat-change.negative {
+    color: #ef4444;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.chart-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.chart-card h3 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.table-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.signups-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+.signups-table th {
+    text-align: left;
+    padding: 12px;
+    color: #666;
+    font-weight: 500;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.signups-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.status {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status.active {
+    background: #d1fae5;
+    color: #10b981;
+}
+
+.status.trial {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status.inactive {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+/* Add to dashboard.css */
+
+/* Chart containers */
+.chart-card {
+    position: relative;
+    height: 300px;
+    transition: all 0.3s ease;
+}
+
+/* Stat cards animation */
+.stat-card {
+    transition: all 0.3s ease;
+}
+
+/* Table hover effects */
+.signups-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+/* Status badges with icons */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.status.active {
+    color: #10b981;
+}
+
+.status.trial {
+    color: #f59e0b;
+}
+
+.status.inactive {
+    color: #ef4444;
+}
+
+/* Export button */
+.export-btn {
+    float: right;
+    padding: 8px 16px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.export-btn:hover {
+    background: #5a67d8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Chart tooltips customization */
+.chartjs-tooltip {
+    background: rgba(0, 0, 0, 0.8) !important;
+    color: white !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+}

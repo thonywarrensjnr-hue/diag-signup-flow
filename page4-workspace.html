@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIAG - Create Workspace</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0b0e;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #1a1d27;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            margin: 20px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .steps-sidebar {
+            background: linear-gradient(135deg, #0f1117 0%, #1a1d27 100%);
+            color: white;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .steps-title {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .steps-subtitle {
+            font-size: 16px;
+            color: #8f9bb3;
+            margin-bottom: 48px;
+            line-height: 1.6;
+        }
+
+        .steps-list {
+            flex: 1;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .step-item.completed .step-number {
+            background: #10b981;
+            color: white;
+            border: none;
+        }
+
+        .step-item.active {
+            opacity: 1;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 16px;
+            color: #667eea;
+        }
+
+        .step-item.active .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .step-text h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: white;
+        }
+
+        .step-text p {
+            font-size: 14px;
+            color: #8f9bb3;
+        }
+
+        .steps-footer {
+            margin-top: auto;
+            padding-top: 40px;
+            font-size: 14px;
+            color: #8f9bb3;
+        }
+
+        .form-container {
+            padding: 60px 40px;
+            background: #0f1117;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .back-link {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .step-count {
+            color: #8f9bb3;
+            font-size: 14px;
+        }
+
+        .workspace-setup {
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .form-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: #8f9bb3;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: #1a1d27;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 12px;
+            font-size: 16px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #4a5568;
+        }
+
+        .workspace-icon-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        .workspace-icon-option {
+            aspect-ratio: 1;
+            background: #1a1d27;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .workspace-icon-option.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            transform: scale(1.05);
+        }
+
+        .workspace-icon-option:hover {
+            border-color: #667eea;
+        }
+
+        .workspace-type {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .type-option {
+            flex: 1;
+            background: #1a1d27;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .type-option.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .type-option .type-name {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .type-option .type-desc {
+            font-size: 13px;
+            color: #8f9bb3;
+        }
+
+        .workspace-url {
+            display: flex;
+            align-items: center;
+            background: #1a1d27;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .workspace-url .domain {
+            padding: 14px 16px;
+            background: rgba(102, 126, 234, 0.1);
+            color: #8f9bb3;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .workspace-url input {
+            flex: 1;
+            padding: 14px 16px;
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 14px;
+        }
+
+        .workspace-url input:focus {
+            outline: none;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 16px;
+        }
+
+        .submit-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .workspace-icon-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .workspace-type {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="steps-sidebar">
+            <h2 class="steps-title">Let's get you set up in just 4 steps</h2>
+            <p class="steps-subtitle">We'll keep it short and simple, just what we need to personalize your experience.</p>
+
+            <div class="steps-list">
+                <div class="step-item completed">
+                    <div class="step-number">✓</div>
+                    <div class="step-text">
+                        <h3>Create Your Account</h3>
+                        <p>Email verified</p>
+                    </div>
+                </div>
+
+                <div class="step-item completed">
+                    <div class="step-number">✓</div>
+                    <div class="step-text">
+                        <h3>Tell Us About You</h3>
+                        <p>Profile completed</p>
+                    </div>
+                </div>
+
+                <div class="step-item active">
+                    <div class="step-number">3</div>
+                    <div class="step-text">
+                        <h3>Set Up Your Workspace</h3>
+                        <p>Create your workspace</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-text">
+                        <h3>Choose Your Focus</h3>
+                        <p>Select what matters most to you</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="steps-footer">
+                <p>Sign up to comment, edit, inspect and more.</p>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <div class="form-header">
+                <a href="#" class="back-link" id="backLink">← Back</a>
+                <span class="step-count">3/4</span>
+            </div>
+
+            <div class="workspace-setup">
+                <h1 class="form-title">Create your workspace</h1>
+                <p class="form-subtitle">Name your workspace and choose how you want to use it.</p>
+
+                <form id="workspaceForm">
+                    <div class="form-group">
+                        <label>Choose a workspace icon</label>
+                        <div class="workspace-icon-grid">
+                            <div class="workspace-icon-option selected" data-icon="🚀">🚀</div>
+                            <div class="workspace-icon-option" data-icon="🎨">🎨</div>
+                            <div class="workspace-icon-option" data-icon="💼">💼</div>
+                            <div class="workspace-icon-option" data-icon="📊">📊</div>
+                            <div class="workspace-icon-option" data-icon="👥">👥</div>
+                            <div class="workspace-icon-option" data-icon="⚡">⚡</div>
+                            <div class="workspace-icon-option" data-icon="🎯">🎯</div>
+                            <div class="workspace-icon-option" data-icon="🌟">🌟</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workspaceName">Workspace name</label>
+                        <input type="text" id="workspaceName" class="form-input" placeholder="e.g., Nova Team" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workspaceUrl">Workspace URL</label>
+                        <div class="workspace-url">
+                            <span class="domain">diag.app/</span>
+                            <input type="text" id="workspaceUrl" placeholder="nova-team" required>
+                        </div>
+                        <span style="color: #8f9bb3; font-size: 12px; margin-top: 4px; display: block;">You can change this later</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>What will you use this workspace for?</label>
+                        <div class="workspace-type">
+                            <div class="type-option selected" data-type="personal">
+                                <div class="type-name">Personal</div>
+                                <div class="type-desc">For individual use</div>
+                            </div>
+                            <div class="type-option" data-type="team">
+                                <div class="type-name">Team</div>
+                                <div class="type-desc">Collaborate with others</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button" id="createWorkspaceBtn">Continue</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page 4 loaded');
+
+            // Icon selection
+            const icons = document.querySelectorAll('.workspace-icon-option');
+            icons.forEach(icon => {
+                icon.addEventListener('click', function() {
+                    icons.forEach(i => i.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+
+            // Workspace type selection
+            const types = document.querySelectorAll('.type-option');
+            types.forEach(type => {
+                type.addEventListener('click', function() {
+                    types.forEach(t => t.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+
+            // Generate URL from workspace name
+            const workspaceName = document.getElementById('workspaceName');
+            const workspaceUrl = document.getElementById('workspaceUrl');
+
+            if (workspaceName) {
+                workspaceName.addEventListener('input', function() {
+                    const name = this.value.toLowerCase()
+                        .replace(/[^a-z0-9]/g, '-')
+                        .replace(/-+/g, '-')
+                        .replace(/^-|-$/g, '');
+                    if (workspaceUrl) workspaceUrl.value = name;
+                });
+            }
+
+            // Form submission
+            const form = document.getElementById('workspaceForm');
+            const submitBtn = document.getElementById('createWorkspaceBtn');
+
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    console.log('Workspace form submitted');
+
+                    // Validate
+                    if (!workspaceName || !workspaceName.value) {
+                        alert('Please enter a workspace name');
+                        return;
+                    }
+
+                    // Save workspace data
+                    const workspaceData = {
+                        name: workspaceName.value,
+                        url: workspaceUrl ? workspaceUrl.value : '',
+                        icon: document.querySelector('.workspace-icon-option.selected')?.dataset.icon || '🚀',
+                        type: document.querySelector('.type-option.selected')?.dataset.type || 'personal'
+                    };
+
+                    localStorage.setItem('workspace', JSON.stringify(workspaceData));
+                    console.log('Workspace saved:', workspaceData);
+
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Creating workspace...';
+                    }
+
+                    // Redirect to page 5
+                    setTimeout(() => {
+                        console.log('Redirecting to page 5');
+                        window.location.href = 'page5-invite.html';
+                    }, 1000);
+                });
+            }
+
+            // Back link
+            const backLink = document.getElementById('backLink');
+            if (backLink) {
+                backLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Going back to page 3');
+                    window.location.href = 'page3-profile.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
